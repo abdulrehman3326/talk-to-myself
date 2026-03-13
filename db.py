@@ -8,6 +8,7 @@ from typing import Optional
 
 # CRITICAL: Android-compatible path for Flet
 data_dir = os.getenv("FLET_APP_STORAGE_DATA", os.getcwd())
+os.makedirs(data_dir, exist_ok=True)
 db_path = os.path.join(data_dir, "app_data.db")
 
 _CONN: Optional[sqlite3.Connection] = None
